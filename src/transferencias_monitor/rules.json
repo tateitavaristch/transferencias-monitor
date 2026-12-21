@@ -1,0 +1,86 @@
+{
+  "versao": "0.1.0",
+  "nota": "Regras versionadas de triagem. Sinal não é acusação: cada regra declara fundamento e explicações legítimas possíveis, e a saída é uma fila de revisão humana.",
+  "regras": [
+    {
+      "id": "instrumento-estagnado",
+      "fundamento": "Instrumento ativo sem repasse nem atualização registrada há mais de 365 dias e com execução abaixo do pactuado: paralisia aparente que merece leitura do registro original no TransfereGov.",
+      "explicacoes_legitimas": [
+        "Execução em andamento com registro atrasado na fonte",
+        "Aguardando licitação, licença ou contrapartida do ente",
+        "Cronograma físico concentrado no fim da vigência",
+        "Instrumento em processo formal de encerramento ainda não refletido"
+      ]
+    },
+    {
+      "id": "vigencia-vencida-sem-prestacao",
+      "fundamento": "Vigência encerrada com prestação de contas pendente ou sem registro: prestar contas é obrigação do convenente (Decreto nº 11.531/2023 e normas do TransfereGov); o sinal aponta o prazo, não o mérito.",
+      "explicacoes_legitimas": [
+        "Prestação apresentada e aguardando análise do concedente",
+        "Prazo de prestação prorrogado e ainda não refletido na base",
+        "Registro feito em módulo não espelhado no download",
+        "Tomada de contas especial ou diligência em curso"
+      ]
+    },
+    {
+      "id": "repasse-sem-execucao",
+      "fundamento": "Recurso repassado com execução registrada abaixo de 10% do repassado, mais de 180 dias após o início: dinheiro parado na conta do instrumento merece verificação do cronograma.",
+      "explicacoes_legitimas": [
+        "Obra ou aquisição com desembolso concentrado em etapa posterior",
+        "Execução realizada mas ainda não lançada no sistema",
+        "Repasse recente em relação à data formal de início",
+        "Bloqueio cautelar ou pendência documental legítima"
+      ]
+    },
+    {
+      "id": "baixa-execucao-perto-do-fim",
+      "fundamento": "Menos de 90 dias para o fim da vigência com execução abaixo de 50% do pactuado: risco de não conclusão ou de devolução de saldo, útil para gestão e controle social.",
+      "explicacoes_legitimas": [
+        "Aditivo de prazo em tramitação",
+        "Etapa final de maior valor ainda por executar",
+        "Execução sub-registrada por atraso de lançamento",
+        "Redução formal do objeto em andamento"
+      ]
+    },
+    {
+      "id": "concentracao-proponente",
+      "fundamento": "Um único proponente (CNPJ) concentra 50% ou mais do valor pactuado de um programa num órgão, em grupo com pelo menos 5 instrumentos: concentração pode ser desenho do programa, mas merece contexto.",
+      "explicacoes_legitimas": [
+        "Programa desenhado para poucos executores especializados",
+        "Ente de grande porte naturalmente recebe mais (capital, consórcio)",
+        "Recorte parcial da base infla a participação aparente",
+        "Chamamento público com poucos proponentes habilitados"
+      ]
+    },
+    {
+      "id": "variacao-atipica-serie",
+      "fundamento": "Repasses mensais de um programa acima de 3x a mediana dos 6 meses anteriores: variação atípica de série pede leitura do calendário de desembolso antes de qualquer conclusão.",
+      "explicacoes_legitimas": [
+        "Liberação de parcela acumulada após regularização",
+        "Calendário orçamentário: empenho e pagamento concentrados no fim do exercício",
+        "Novo instrumento de grande valor entrando no programa",
+        "Correção ou reclassificação de lançamentos na fonte"
+      ]
+    },
+    {
+      "id": "sazonalidade-quebrada",
+      "fundamento": "Repasses do mês destoam por fator 3 ou mais do mesmo mês do ano anterior: quebra de sazonalidade é sinal de mudança de ritmo, não de irregularidade.",
+      "explicacoes_legitimas": [
+        "Programa novo, encerrado ou redesenhado entre os dois anos",
+        "Mudança de calendário de repasses fundo a fundo",
+        "Ano anterior atípico (calamidade, contingenciamento)",
+        "Base com janela parcial num dos anos comparados"
+      ]
+    },
+    {
+      "id": "qualidade-do-registro",
+      "fundamento": "Registro sem valor pactuado, sem CNPJ de proponente, sem código IBGE do município ou com valores/datas inconsistentes: qualidade do dado aberto, não juízo sobre o instrumento.",
+      "explicacoes_legitimas": [
+        "Campo opcional na origem ou preenchimento em andamento",
+        "Migração de sistema (endpoints do TransfereGov) com campos em transição",
+        "Instrumento antigo migrado de base legada",
+        "Aditivo que alterou valores sem atualizar todos os campos"
+      ]
+    }
+  ]
+}
